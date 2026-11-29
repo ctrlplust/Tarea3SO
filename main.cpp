@@ -157,10 +157,12 @@ int main() {
         }
     }
 
-    long long indices = 0, punteros = 0;
+    long long indices = 0, punteros = 0, fragInterna = 0;
+    long long bloqueUtil = metodo == Metodo::Enlazada ? disco.bloqueBytes - PUNTERO : disco.bloqueBytes;
     for (const auto& [id, a] : disco.archivos) {
         indices += a.indices.size();
         if (metodo == Metodo::Enlazada) punteros += a.datos.size() * PUNTERO;
+        fragInterna += (long long)a.datos.size() * bloqueUtil - a.bytes;
     }
     long long usados = disco.total() - disco.libres;
     cout << "\n===== Estadísticas finales =====\n"
@@ -176,6 +178,8 @@ int main() {
          << "Fragmentación externa:  final " << disco.fragmentacionExterna() * 100 << "%, promedio "
          << (muestras ? sumaFrag / muestras * 100 : 0) << "%, máxima " << maxFrag * 100 << "% ("
          << disco.huecos().size() << " huecos, mayor " << disco.huecoMayor() << " bloques)\n"
+         << "Fragmentación interna:  " << fragInterna << " bytes (" << fragInterna / 1024.0 << " KB, "
+         << 100.0 * fragInterna / (disco.total() * disco.bloqueBytes) << "% del disco)\n"
          << "Accesos simulados:      " << nAccesos << ", promedio " << setprecision(2)
          << (nAccesos ? (double)sumaAccesos / nAccesos : 0) << " accesos por localización\n";
 }
