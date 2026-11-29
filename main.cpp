@@ -1,4 +1,5 @@
 #include "disco.hpp"
+#include <cctype>
 #include <chrono>
 #include <csignal>
 #include <cstdlib>
@@ -32,6 +33,22 @@ static long long leerEntero(const string& msg, long long min, long long max) {
     }
 }
 
+static Metodo leerMetodo(const string& msg) {
+    while (true) {
+        cout << msg << flush;
+        string linea;
+        if (!getline(cin, linea)) { cerr << "\nEntrada terminada.\n"; exit(1); }
+        size_t ini = linea.find_first_not_of(" \t\r");
+        size_t fin = linea.find_last_not_of(" \t\r");
+        string s = (ini == string::npos) ? "" : linea.substr(ini, fin - ini + 1);
+        for (char& c : s) c = (char)tolower((unsigned char)c);
+        if (s == "1" || s == "contigua") return Metodo::Contigua;
+        if (s == "2" || s == "enlazada") return Metodo::Enlazada;
+        if (s == "3" || s == "indexada") return Metodo::Indexada;
+        cout << "  Valor inválido: ingrese 1/contigua, 2/enlazada o 3/indexada.\n";
+    }
+}
+
 static string listar(const vector<int>& v, const string& sep) {
     ostringstream s;
     size_t mostrar = min<size_t>(v.size(), 8);
@@ -49,8 +66,7 @@ int main() {
     long long discoMB = leerEntero("Tamaño del disco (MB, 1-4096): ", 1, 4096);
     long long discoKB = discoMB * 1024;
     long long bloqueKB = leerEntero("Tamaño de bloque (KB, 1-" + to_string(discoKB / 2) + "): ", 1, discoKB / 2);
-    int op = (int)leerEntero("Mecanismo (1=contigua, 2=enlazada, 3=indexada): ", 1, 3);
-    Metodo metodo = op == 1 ? Metodo::Contigua : op == 2 ? Metodo::Enlazada : Metodo::Indexada;
+    Metodo metodo = leerMetodo("Mecanismo (1=contigua, 2=enlazada, 3=indexada): ");
     long long minKB = leerEntero("Tamaño mínimo de archivo (KB, 1-" + to_string(discoKB) + "): ", 1, discoKB);
     long long maxKB = leerEntero("Tamaño máximo de archivo (KB, " + to_string(minKB) + "-" + to_string(discoKB) + "): ", minKB, discoKB);
 
