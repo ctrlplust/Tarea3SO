@@ -108,7 +108,7 @@ int main() {
                 break;
             }
             const Archivo& a = disco.archivos.at(siguienteId);
-            cout << "[t=" << setw(4) << t << "s] CREADO   #" << siguienteId << " (" << bytes / 1024.0 << " KB) -> ";
+            cout << "[t=" << setw(4) << t << "s] \033[32mCREADO\033[0m   #" << siguienteId << " (" << bytes / 1024.0 << " KB) -> ";
             if (metodo == Metodo::Contigua)
                 cout << n << " bloques contiguos [" << a.datos.front() << "-" << a.datos.back() << "]";
             else if (metodo == Metodo::Enlazada)
@@ -123,7 +123,7 @@ int main() {
         if (t >= 30 && t % 5 == 0 && !disco.archivos.empty()) {
             int id = archivoAlAzar();
             const Archivo& a = disco.archivos.at(id);
-            cout << "[t=" << setw(4) << t << "s] ELIMINADO #" << id << " libera " << a.datos.size() + a.indices.size()
+            cout << "[t=" << setw(4) << t << "s] \033[31mELIMINADO\033[0m #" << id << " libera " << a.datos.size() + a.indices.size()
                  << " bloques\n";
             disco.eliminar(id);
             ++eliminados;
@@ -133,7 +133,7 @@ int main() {
             int id = archivoAlAzar();
             long long offset = uniform_int_distribution<long long>(0, disco.archivos.at(id).bytes - 1)(rng);
             Acceso ac = disco.acceder(id, offset);
-            cout << "[t=" << setw(4) << t << "s] ACCESO   #" << id << " byte " << offset << " -> bloque lógico "
+            cout << "[t=" << setw(4) << t << "s] \033[34mACCESO\033[0m   #" << id << " byte " << offset << " -> bloque lógico "
                  << ac.bloqueLogico << ", bloque físico " << ac.bloqueFisico << ", " << ac.accesos << " acceso(s)\n";
             ++nAccesos;
             sumaAccesos += ac.accesos;
