@@ -1,6 +1,6 @@
 # Tarea 3 – Simulador de asignación de archivos (Sistemas Operativos, UDP)
 
-Integrantes: Tomas Núñez Benjamín Zúñiga · Video: _(link a Drive/YouTube)_
+Integrantes: Tomas Núñez - Benjamín Zúñiga · Video: _(link a Drive/YouTube)_
 
 Simula la asignación **contigua**, **enlazada** e **indexada** de archivos en un disco dividido en bloques.
 
