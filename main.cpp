@@ -143,10 +143,18 @@ int main() {
         sumaFrag += frag;
         maxFrag = max(maxFrag, frag);
         ++muestras;
-        if (t % 5 == 0)
+        if (t % 5 == 0) {
             cout << "[t=" << setw(4) << t << "s] ESTADO   libres " << disco.libres << "/" << disco.total() << ", huecos "
                  << disco.huecos().size() << ", mayor hueco " << disco.huecoMayor() << ", fragmentación externa "
-                 << frag * 100 << "%\n";
+                 << frag * 100 << "%";
+            if (disco.total() <= 128) {
+                string mapa;
+                mapa.reserve(disco.total());
+                for (int d : disco.dueno) mapa += (d == -1 ? '.' : '#');
+                cout << " [" << mapa << "]";
+            }
+            cout << "\n";
+        }
     }
 
     long long indices = 0, punteros = 0;
